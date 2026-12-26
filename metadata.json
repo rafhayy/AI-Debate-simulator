@@ -1,0 +1,6 @@
+{
+  "name": "DebateArena AI",
+  "description": "An intelligent real-time voice and text debate simulator. Think Critically. Speak Confidently. Debate Intelligently.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DebateArena AI — Voice and Text Debate Simulator</title>
+    <meta
+      name="description"
+      content="Think Critically. Speak Confidently. Debate Intelligently. An intelligent real-time voice and text debate simulator workspace."
+    />
+    <meta property="og:title" content="DebateArena AI — Voice and Text Debate Simulator" />
+    <meta
+      property="og:description"
+      content="Think Critically. Speak Confidently. Debate Intelligently. Structured voice and text debate practice workspace."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('debatearena_settings_v1');
+          var theme = saved ? JSON.parse(saved).theme : 'dark';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6F6FA] text-[#14141F] dark:bg-[#09090F] dark:text-[#EDEDFA] antialiased selection:bg-indigo-500/25 selection:text-indigo-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

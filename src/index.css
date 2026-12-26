@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Optical legibility balance in dark mode */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 138, 0.25);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 210, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 138, 0.45);
+}
+
+/* Voice AI Orb Keyframes (compositor-only transform & opacity) */
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orb-ring-expand {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 5.4s ease-in-out infinite;
+}
+
+.animate-orb-rotate-slow {
+  animation: orb-rotate-slow 24s linear infinite;
+}
+
+.animate-orb-rotate-reverse {
+  animation: orb-rotate-reverse 32s linear infinite;
+}
+
+.animate-orb-ring {
+  animation: orb-ring-expand 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect user preference and app-level reduced motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-breathe,
+  .animate-orb-rotate-slow,
+  .animate-orb-rotate-reverse,
+  .animate-orb-ring,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
+
+.reduce-motion .animate-orb-breathe,
+.reduce-motion .animate-orb-rotate-slow,
+.reduce-motion .animate-orb-rotate-reverse,
+.reduce-motion .animate-orb-ring,
+.reduce-motion .animate-fade-up {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
